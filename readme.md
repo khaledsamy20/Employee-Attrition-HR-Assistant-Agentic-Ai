@@ -55,38 +55,27 @@ venv\Scripts\activate
 # macOS/Linux
 source venv/bin/activate
 
-pip install langchain langgraph langchain-community langchain-huggingface chromadb neo4j scikit-learn pandas numpy joblib python-dotenv streamlit
+pip install langchain langgraph langchain-community langchain-huggingface langchain-google-genai sentence-transformers transformers chromadb neo4j scikit-learn pandas numpy joblib python-dotenv streamlit
 
 ```
 
-*(Note: Install `streamlit`, `gradio`, or `fastapi` depending on the frontend framework configured inside `app_v3.py`.)*
+*(The app UI is Streamlit and the LLM is Google Gemini via `langchain-google-genai`.)*
 
 ### 2. Environment Variables (`.env`)
 
-Configure your `.env` file in the root directory using the credentials from `neo4j/Neo4j-25804acd-Created-2...txt` and your LLM provider:
+1. **Gemini key:** get a free key from Google AI Studio and put it in a `.env` file in the project root:
 
 ```
-# LLM Configuration (e.g., OpenAI, Groq, OpenRouter, or HuggingFace)
-OPENAI_API_KEY=your_api_key_here
-# GROQ_API_KEY=your_groq_key_here
-
-# Neo4j Database Credentials
-NEO4J_URI=neo4j+s://25804acd.databases.neo4j.io
-NEO4J_USERNAME=neo4j
-NEO4J_PASSWORD=your_neo4j_password_here
-
-# Local Paths & Caches
-HF_HOME=./models/hf_cache
-CHROMA_DB_DIR=./chroma_hr_db
-MODEL_PATH=./models/ML_model.joblib
-
+GOOGLE_API_KEY=your_gemini_api_key_here
 ```
+
+2. **Neo4j:** create a free Aura instance, download the credentials `.txt` file it gives you, and drop it inside the `neo4j/` folder. The code loads whichever `.txt` file is there, so you don't need to rename it or edit any path.
 
 ## 🚀 How to Run the Project
 
-### Step 1: Build the Data & Model Artifacts *(Optional — Pre-built artifacts are already included)*
+### Step 1: Build the Data & Model Artifacts
 
-If you want to rebuild the databases or retrain the ML model from scratch, run the notebooks in the following order:
+The ML model (`models/ML_model.joblib`) and the vector store (`chroma_hr_db/`) are already included. **A new Neo4j instance is empty, so you must run `neo4j_hr-v4.ipynb` once (item 3 below) before using the app.** Note that this notebook deletes everything in the target database before loading the data. Items 1 and 2 are only needed to rebuild from scratch:
 
 1. **Train the Attrition Model (`ML_model3.ipynb`)**:
 
