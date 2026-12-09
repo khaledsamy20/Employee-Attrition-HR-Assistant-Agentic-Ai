@@ -1,7 +1,7 @@
 .env
 neo4j/*
 !neo4j/.gitkeep
-
+.idea/*
 __pycache__/
 *.py[cod]
 .vscode/
